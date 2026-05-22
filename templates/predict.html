@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load math_filters %}
+
+{% block title %}Narx prognozi{% endblock %}
+{% block nav_predict %}active{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container position-relative">
+        <h1><i class="bi bi-graph-up-arrow me-2"></i>Narx prognozi</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Bosh sahifa</a></li>
+                <li class="breadcrumb-item active">Prognoz</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4">
+            <!-- LEFT COLUMN — Form -->
+            <div class="col-lg-5">
+                <div class="card slide-up">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="bi bi-sliders me-2 text-primary-custom"></i>Parametrlarni kiriting
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="post" id="predictForm">
+                            {% csrf_token %}
+
+                            <!-- Viloyat -->
+                            <div class="mb-3">
+                                <label for="id_region" class="form-label">
+                                    <i class="bi bi-geo-alt me-1"></i>Viloyat
+                                </label>
+                                {{ form.region }}
+                            </div>
+
+                            <!-- Tuman -->
+                            <div class="mb-3">
+                                <label for="id_district" class="form-label">
+                                    <i class="bi bi-pin-map me-1"></i>Tuman
+                                </label>
+                                {{ form.district }}
+                            </div>
+
+                            <!-- Mulk turi -->
+                            <div class="mb-3">
+                                <label for="id_property_type" class="form-label">
+                                    <i class="bi bi-building me-1"></i>Mulk turi
+                                </label>
+                                {{ form.property_type }}
+                            </div>
+
+                            <!-- Maydon -->
+                            <div class="mb-3">
+                                <label for="id_area" class="form-label">
+                                    <i class="bi bi-aspect-ratio me-1"></i>Maydon (m²)
+                                </label>
+                                {{ form.area }}
+                            </div>
+
+                            <!-- Xonalar soni -->
+                            <div class="mb-3">
+                                <label for="id_rooms" class="form-label">
+                                    <i class="bi bi-door-open me-1"></i>Xonalar soni
+                                </label>
+                                {{ form.rooms }}
+                            </div>
+
+                            <hr class="my-4">
+                            <h6 class="fw-bold mb-3">
+                                <i class="bi bi-activity me-1"></i>Bozor ko'rsatkichlari
+                            </h6>
+
+                            <!-- Talab (demand) -->
+                            <div class="mb-4">
+                                <label for="id_demand" class="form-label">
+                                    <i class="bi bi-people me-1"></i>Talab darajasi
+                                </label>
+                                {{ form.demand }}
+                                <div class="range-labels">
+                                    <small>0 — Past</small>
+                                    <span class="range-value" id="id_demand_value">50</span>
+                                    <small>100 — Yuqori</small>
+                                </div>
+                            </div>
+
+                            <!-- Taklif (supply) -->
+                            <div class="mb-4">
+                                <label for="id_supply" class="form-label">
+                                    <i class="bi bi-houses me-1"></i>Taklif darajasi
+                                </label>
+                                {{ form.supply }}
+                                <div class="range-labels">
+                                    <small>0 — Past</small>
+                                    <span class="range-value" id="id_supply_value">50</span>
+                                    <small>100 — Yuqori</small>
+                                </div>
+                            </div>
+
+                            <!-- Valyuta ta'siri -->
+                            <div class="mb-4">
+                                <label for="id_currency_impact" class="form-label">
+                                    <i class="bi bi-currency-exchange me-1"></i>Valyuta ta'siri
+                                </label>
+                                {{ form.currency_impact }}
+                                <div class="range-labels">
+                                    <small>-10 — So'm kuchayadi</small>
+                                    <span class="range-value" id="id_currency_impact_value">0</span>
+                                    <small>+10 — So'm kuchsizlanadi</small>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-3" id="submitBtn">
+                                📊 Prognoz qilish
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN — Results -->
+            <div class="col-lg-7">
+                {% if prediction %}
+                <!-- Summary Cards -->
+                <div class="row g-3 mb-4 fade-in">
+                    <div class="col-md-4">
+                        <div class="prediction-card">
+                            <div class="period-label">3 oy</div>
+                            <div class="price-tag">{{ prediction.formatted.price_3m }}</div>
+                            <div class="price-change {% if prediction.change_3m >= 0 %}positive{% else %}negative{% endif %}">
+                                <i class="bi {% if prediction.change_3m >= 0 %}bi-arrow-up-short{% else %}bi-arrow-down-short{% endif %}"></i>
+                                {% if prediction.change_3m >= 0 %}+{% endif %}{{ prediction.change_3m }}%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="prediction-card">
+                            <div class="period-label">6 oy</div>
+                            <div class="price-tag">{{ prediction.formatted.price_6m }}</div>
+                            <div class="price-change {% if prediction.change_6m >= 0 %}positive{% else %}negative{% endif %}">
+                                <i class="bi {% if prediction.change_6m >= 0 %}bi-arrow-up-short{% else %}bi-arrow-down-short{% endif %}"></i>
+                                {% if prediction.change_6m >= 0 %}+{% endif %}{{ prediction.change_6m }}%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="prediction-card">
+                            <div class="period-label">12 oy</div>
+                            <div class="price-tag">{{ prediction.formatted.price_12m }}</div>
+                            <div class="price-change {% if prediction.change_12m >= 0 %}positive{% else %}negative{% endif %}">
+                                <i class="bi {% if prediction.change_12m >= 0 %}bi-arrow-up-short{% else %}bi-arrow-down-short{% endif %}"></i>
+                                {% if prediction.change_12m >= 0 %}+{% endif %}{{ prediction.change_12m }}%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart -->
+                <div class="chart-container mb-4 fade-in">
+                    <h6 class="chart-title">
+                        <i class="bi bi-graph-up me-2"></i>Narx dinamikasi
+                    </h6>
+                    <div style="height: 350px;">
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Total Price Table -->
+                <div class="total-table mb-4 fade-in">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th><i class="bi bi-calendar3 me-1"></i>Davr</th>
+                                <th>1 m² narxi</th>
+                                <th>Umumiy narx ({{ prediction.area }} m²)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Hozir</strong></td>
+                                <td>{{ prediction.formatted.current_price }}</td>
+                                <td>{{ prediction.formatted.total_current }}</td>
+                            </tr>
+                            <tr>
+                                <td>3 oy</td>
+                                <td>{{ prediction.formatted.price_3m }}</td>
+                                <td>{{ prediction.formatted.total_3m }}</td>
+                            </tr>
+                            <tr>
+                                <td>6 oy</td>
+                                <td>{{ prediction.formatted.price_6m }}</td>
+                                <td>{{ prediction.formatted.total_6m }}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>12 oy</strong></td>
+                                <td><strong>{{ prediction.formatted.price_12m }}</strong></td>
+                                <td><strong>{{ prediction.formatted.total_12m }}</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="row g-4 mb-4 fade-in">
+                    <!-- Seller Recommendation -->
+                    <div class="col-md-6">
+                        <div class="recommendation-card {{ prediction.seller_recommendation.color }}">
+                            <div class="rec-title">
+                                <i class="bi {{ prediction.seller_recommendation.icon }}"></i>
+                                Sotuvchi uchun
+                            </div>
+                            <p class="rec-message">{{ prediction.seller_recommendation.message }}</p>
+                            <ul class="rec-details">
+                                {% for detail in prediction.seller_recommendation.details %}
+                                <li>
+                                    <i class="bi bi-check2-circle"></i>
+                                    <span>{{ detail }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Buyer Recommendation -->
+                    <div class="col-md-6">
+                        <div class="recommendation-card {{ prediction.buyer_recommendation.color }}">
+                            <div class="rec-title">
+                                <i class="bi {{ prediction.buyer_recommendation.icon }}"></i>
+                                Xaridor uchun
+                            </div>
+                            <p class="rec-message">{{ prediction.buyer_recommendation.message }}</p>
+                            <ul class="rec-details">
+                                {% for detail in prediction.buyer_recommendation.details %}
+                                <li>
+                                    <i class="bi bi-check2-circle"></i>
+                                    <span>{{ detail }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                {% else %}
+                <!-- Empty State -->
+                <div class="card h-100 d-flex align-items-center justify-content-center">
+                    <div class="empty-state py-5">
+                        <i class="bi bi-bar-chart-line" style="font-size: 4rem;"></i>
+                        <h5 class="mt-3">Prognoz natijasi</h5>
+                        <p class="text-muted">
+                            Chap tarafdagi formani to'ldiring va<br>
+                            <strong>"Prognoz qilish"</strong> tugmasini bosing.
+                        </p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // District AJAX loading
+    document.getElementById('id_region').addEventListener('change', function() {
+        var regionId = this.value;
+        var districtSelect = document.getElementById('id_district');
+        districtSelect.innerHTML = '<option value="">Yuklanmoqda...</option>';
+
+        if (regionId) {
+            fetch('/api/districts/' + regionId + '/')
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    districtSelect.innerHTML = '<option value="">Tumanni tanlang...</option>';
+                    data.forEach(function(d) {
+                        districtSelect.innerHTML += '<option value="' + d.id + '">' + d.name + '</option>';
+                    });
+                })
+                .catch(function() {
+                    districtSelect.innerHTML = '<option value="">Xatolik yuz berdi</option>';
+                });
+        } else {
+            districtSelect.innerHTML = '<option value="">Avval viloyatni tanlang</option>';
+        }
+    });
+
+    // Range input value display
+    document.querySelectorAll('input[type=range]').forEach(function(input) {
+        var display = document.getElementById(input.id + '_value');
+        if (display) {
+            display.textContent = input.value;
+            input.addEventListener('input', function() {
+                display.textContent = input.value;
+            });
+        }
+    });
+
+    // Form submit loading
+    document.getElementById('predictForm').addEventListener('submit', function() {
+        var btn = document.getElementById('submitBtn');
+        btn.innerHTML = '<span class="loading-spinner"></span>Hisoblanmoqda...';
+        btn.disabled = true;
+    });
+
+    {% if prediction %}
+    // Render prediction chart
+    renderPredictionChart(
+        'predictionChart',
+        {{ prediction.chart_labels|safe }},
+        {{ prediction.chart_prices|safe }}
+    );
+    {% endif %}
+</script>
+{% endblock %}

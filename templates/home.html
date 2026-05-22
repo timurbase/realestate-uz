@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load math_filters %}
+
+{% block title %}Bosh sahifa{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-shape hero-shape-3"></div>
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7 fade-in">
+                <h1 class="hero-title">
+                    Ko'chmas mulk narxlarini<br>aqlli prognozlash
+                </h1>
+                <p class="hero-subtitle mb-4">
+                    O'zbekistonning 14 viloyati bo'yicha narx tahlili, prognozlash va tavsiyalar. 
+                    Matematik modellar asosida ishlaydigan zamonaviy PropTech platforma.
+                </p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{% url 'core:predict' %}" class="btn btn-hero-white">
+                        <i class="bi bi-graph-up-arrow me-2"></i>Prognoz qilish
+                    </a>
+                    <a href="{% url 'core:compare' %}" class="btn btn-hero-outline">
+                        <i class="bi bi-bar-chart me-2"></i>Taqqoslash
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block text-center fade-in delay-2">
+                <div class="p-4">
+                    <i class="bi bi-building" style="font-size: 12rem; opacity: 0.15; color: #ffffff;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4" style="margin-top: -80px; position: relative; z-index: 10;">
+            <div class="col-md-4 slide-up delay-1">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <div class="stat-number" data-count="{{ total_regions }}">{{ total_regions }}</div>
+                    <div class="stat-label">Viloyatlar</div>
+                </div>
+            </div>
+            <div class="col-md-4 slide-up delay-2">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <div class="stat-number" data-count="{{ avg_price }}">{{ avg_price|format_price }}</div>
+                    <div class="stat-label">O'rtacha narx (1 m²)</div>
+                </div>
+            </div>
+            <div class="col-md-4 slide-up delay-3">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <div class="stat-number">{{ avg_growth }}%</div>
+                    <div class="stat-label">O'rtacha o'sish</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Top 5 Growing Regions -->
+<section class="section-padding bg-white-section">
+    <div class="container">
+        <h2 class="section-title text-center">
+            <i class="bi bi-fire me-2 text-primary-custom"></i>Eng tez o'sayotgan hududlar
+        </h2>
+        <p class="text-center text-muted mb-5">Top 5 ta viloyat yillik narx o'sish bo'yicha</p>
+
+        <div class="row g-4">
+            {% for region in top_regions %}
+            <div class="col-md-6 col-lg slide-up delay-{{ forloop.counter }}">
+                <div class="region-card">
+                    <a href="{% url 'core:predict' %}">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h5 class="region-name mb-0">{{ region.name }}</h5>
+                            <span class="badge-growth up">
+                                <i class="bi bi-arrow-up-short"></i>{{ region.growth_rate }}%
+                            </span>
+                        </div>
+                        <div class="region-price mb-3">
+                            {{ region.avg_price_per_sqm|format_price }} so'm
+                        </div>
+                        <div class="mb-2">
+                            <div class="ds-label">
+                                <span>Talab</span>
+                                <span>{{ region.demand_index }}/100</span>
+                            </div>
+                            <div class="ds-bar">
+                                <div class="ds-fill demand" style="width: {{ region.demand_index }}%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="ds-label">
+                                <span>Taklif</span>
+                                <span>{{ region.supply_index }}/100</span>
+                            </div>
+                            <div class="ds-bar">
+                                <div class="ds-fill supply" style="width: {{ region.supply_index }}%;"></div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <i class="bi bi-database"></i>
+                    <h5>Ma'lumotlar topilmadi</h5>
+                    <p>Hududlar hali kiritilmagan.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="section-padding">
+    <div class="container">
+        <h2 class="section-title text-center">
+            <i class="bi bi-gear me-2 text-primary-custom"></i>Qanday ishlaydi?
+        </h2>
+        <p class="text-center text-muted mb-5">Uch oddiy qadamda ko'chmas mulk narxini prognoz qiling</p>
+
+        <div class="row g-4">
+            <div class="col-md-4 slide-up delay-1">
+                <div class="card h-100 step-card">
+                    <div class="step-number">1</div>
+                    <div class="feature-icon lg mx-auto mb-3">
+                        <i class="bi bi-input-cursor"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Ma'lumot kiriting</h5>
+                    <p class="text-muted mb-0">
+                        Viloyat, tuman, uy turi, maydon va boshqa parametrlarni kiriting. 
+                        Bozor ko'rsatkichlarini moslashtiring.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 slide-up delay-2">
+                <div class="card h-100 step-card">
+                    <div class="step-number">2</div>
+                    <div class="feature-icon lg mx-auto mb-3">
+                        <i class="bi bi-calculator"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Prognoz oling</h5>
+                    <p class="text-muted mb-0">
+                        Matematik model 3, 6 va 12 oylik narx prognozini hisoblaydi. 
+                        Grafiklar va jadvallar bilan natijalarni ko'ring.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4 slide-up delay-3">
+                <div class="card h-100 step-card">
+                    <div class="step-number">3</div>
+                    <div class="feature-icon lg mx-auto mb-3">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <h5 class="fw-bold mb-3">Qaror qiling</h5>
+                    <p class="text-muted mb-0">
+                        Sotuvchi va xaridor uchun shaxsiy tavsiyalar oling. 
+                        Ma'lumotga asoslangan qaror qabul qiling.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{% url 'core:predict' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-rocket-takeoff me-2"></i>Hoziroq sinab ko'ring
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

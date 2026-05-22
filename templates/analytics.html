@@ -1,0 +1,252 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load math_filters %}
+
+{% block title %}Analitika{% endblock %}
+{% block nav_analytics %}active{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container position-relative">
+        <h1><i class="bi bi-speedometer2 me-2"></i>Analitika Dashboard</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Bosh sahifa</a></li>
+                <li class="breadcrumb-item active">Analitika</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+<!-- Top Stats -->
+<section class="section-padding pb-0">
+    <div class="container">
+        <div class="row g-4" style="margin-top: -60px; position: relative; z-index: 10;">
+            <div class="col-md-6 col-lg-3 slide-up delay-1">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                    <div class="stat-number" data-count="{{ total_avg }}">{{ total_avg|format_price }}</div>
+                    <div class="stat-label">O'rtacha narx (1 m²)</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 slide-up delay-2">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-arrow-up-circle"></i>
+                    </div>
+                    <div class="stat-number" style="font-size: 1.5rem;">{{ max_price_region.name }}</div>
+                    <div class="stat-label">Eng qimmat hudud</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 slide-up delay-3">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-arrow-down-circle"></i>
+                    </div>
+                    <div class="stat-number" style="font-size: 1.5rem;">{{ min_price_region.name }}</div>
+                    <div class="stat-label">Eng arzon hudud</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 slide-up delay-4">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="bi bi-fire"></i>
+                    </div>
+                    <div class="stat-number" style="font-size: 1.3rem;">
+                        {{ max_growth_region.name }}
+                        <small class="d-block" style="font-size: 0.9rem;">{{ max_growth_region.growth_rate }}%</small>
+                    </div>
+                    <div class="stat-label">Eng tez o'sish</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Charts Section -->
+<section class="section-padding">
+    <div class="container">
+        <div class="row g-4 mb-5">
+            <!-- All Regions Price Chart -->
+            <div class="col-lg-7 fade-in">
+                <div class="chart-container">
+                    <h6 class="chart-title">
+                        <i class="bi bi-bar-chart me-2"></i>Barcha hududlar — o'rtacha narx (1 m²)
+                    </h6>
+                    <div style="height: 420px;">
+                        <canvas id="allPricesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Growth Rate Chart -->
+            <div class="col-lg-5 fade-in">
+                <div class="chart-container">
+                    <h6 class="chart-title">
+                        <i class="bi bi-graph-up me-2"></i>O'sish tezligi (%)
+                    </h6>
+                    <div style="height: 420px;">
+                        <canvas id="allGrowthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top 5 Regions Cards -->
+        <h3 class="section-title">
+            <i class="bi bi-trophy me-2 text-primary-custom"></i>Top 5 — Eng tez o'sayotgan hududlar
+        </h3>
+        <div class="row g-4 mb-5">
+            {% for region in top_regions %}
+            <div class="col-md-6 col-lg slide-up delay-{{ forloop.counter }}">
+                <div class="region-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold" style="font-size: 1.5rem; color: var(--primary);">
+                            #{{ forloop.counter }}
+                        </span>
+                        <span class="badge-growth up">
+                            <i class="bi bi-arrow-up-short"></i>{{ region.growth_rate }}%
+                        </span>
+                    </div>
+                    <h5 class="region-name">{{ region.name }}</h5>
+                    <div class="region-price">{{ region.avg_price_per_sqm|format_price }} so'm</div>
+                    <div class="mt-3">
+                        <div class="ds-label">
+                            <span>Talab</span><span>{{ region.demand_index }}</span>
+                        </div>
+                        <div class="ds-bar">
+                            <div class="ds-fill demand" style="width: {{ region.demand_index }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Full Regions Table -->
+        <h3 class="section-title">
+            <i class="bi bi-table me-2 text-primary-custom"></i>Barcha hududlar jadvali
+        </h3>
+        <div class="compare-table mb-5 fade-in">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Viloyat</th>
+                            <th>O'rtacha narx (1 m²)</th>
+                            <th>O'sish</th>
+                            <th>Talab</th>
+                            <th>Taklif</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for region in all_regions %}
+                        <tr>
+                            <td><span class="fw-bold text-muted">{{ forloop.counter }}</span></td>
+                            <td><strong>{{ region.name }}</strong></td>
+                            <td>{{ region.avg_price_per_sqm|format_price }} so'm</td>
+                            <td>
+                                <span class="badge-growth {% if region.growth_rate > 5 %}up{% elif region.growth_rate < 0 %}down{% else %}neutral{% endif %}">
+                                    {% if region.growth_rate > 0 %}
+                                    <i class="bi bi-arrow-up-short"></i>+{{ region.growth_rate }}%
+                                    {% elif region.growth_rate < 0 %}
+                                    <i class="bi bi-arrow-down-short"></i>{{ region.growth_rate }}%
+                                    {% else %}
+                                    <i class="bi bi-dash"></i>0%
+                                    {% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="ds-bar flex-grow-1" style="min-width: 50px;">
+                                        <div class="ds-fill demand" style="width: {{ region.demand_index }}%;"></div>
+                                    </div>
+                                    <small>{{ region.demand_index }}</small>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="ds-bar flex-grow-1" style="min-width: 50px;">
+                                        <div class="ds-fill supply" style="width: {{ region.supply_index }}%;"></div>
+                                    </div>
+                                    <small>{{ region.supply_index }}</small>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recent Predictions -->
+        {% if recent_predictions %}
+        <h3 class="section-title">
+            <i class="bi bi-clock-history me-2 text-primary-custom"></i>So'nggi prognozlar
+        </h3>
+        <div class="compare-table fade-in">
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Sana</th>
+                            <th>Viloyat</th>
+                            <th>Mulk turi</th>
+                            <th>Maydon</th>
+                            <th>Hozirgi narx</th>
+                            <th>12 oy prognoz</th>
+                            <th>O'zgarish</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for pred in recent_predictions %}
+                        <tr>
+                            <td><span class="fw-bold text-muted">{{ forloop.counter }}</span></td>
+                            <td><small>{{ pred.created_at|date:"d.m.Y H:i" }}</small></td>
+                            <td><strong>{{ pred.region_name }}</strong></td>
+                            <td>{{ pred.property_type }}</td>
+                            <td>{{ pred.area }} m²</td>
+                            <td>{{ pred.current_price|format_price }}</td>
+                            <td>{{ pred.predicted_price_12m|format_price }}</td>
+                            <td>
+                                <span class="badge-growth {% if pred.change_12m >= 0 %}up{% else %}down{% endif %}">
+                                    {% if pred.change_12m >= 0 %}
+                                    <i class="bi bi-arrow-up-short"></i>+{{ pred.change_12m }}%
+                                    {% else %}
+                                    <i class="bi bi-arrow-down-short"></i>{{ pred.change_12m }}%
+                                    {% endif %}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // All regions price chart
+    renderCompareChart(
+        'allPricesChart',
+        {{ all_labels|safe }},
+        {{ all_prices|safe }}
+    );
+
+    // All regions growth chart
+    renderGrowthChart(
+        'allGrowthChart',
+        {{ all_labels|safe }},
+        {{ all_growth|safe }}
+    );
+</script>
+{% endblock %}

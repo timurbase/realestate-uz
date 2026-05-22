@@ -1,0 +1,373 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Loyiha haqida{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header" style="padding: 4rem 0 3rem;">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="mb-3" style="font-size: 2.5rem;">
+                    <i class="bi bi-info-circle me-2"></i>Loyiha haqida
+                </h1>
+                <p class="mb-0" style="opacity: 0.85; font-size: 1.1rem;">
+                    RealEstate UZ — O'zbekiston ko'chmas mulk bozorini matematik modellar yordamida tahlil qilish va narxlarni prognozlash platformasi.
+                </p>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block text-end">
+                <i class="bi bi-building" style="font-size: 6rem; opacity: 0.15;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mission Section -->
+<section class="about-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 slide-up">
+                <h2 class="section-title">
+                    <i class="bi bi-bullseye me-2 text-primary-custom"></i>Bizning maqsadimiz
+                </h2>
+                <p class="lead" style="color: var(--text-dark); font-weight: 500;">
+                    O'zbekiston ko'chmas mulk bozorini shaffof va tushunarli qilish.
+                </p>
+                <p class="text-muted">
+                    Bugungi kunda O'zbekistonda ko'chmas mulk narxlari haqida ishonchli va tizimli ma'lumotlar kam. 
+                    Xaridorlar va sotuvchilar ko'pincha to'g'ri narxni bilmasdan qaror qabul qilishadi. 
+                    Biz bu muammoni zamonaviy texnologiyalar va matematik modellar yordamida hal qilmoqchimiz.
+                </p>
+                <p class="text-muted">
+                    Platformamiz har bir foydalanuvchiga o'z hududidagi ko'chmas mulk narxlarini real vaqtda tahlil qilish, 
+                    kelajakdagi narx o'zgarishlarini prognoz qilish va asosli qaror qabul qilish imkoniyatini beradi.
+                </p>
+                <div class="d-flex gap-3 mt-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="feature-icon" style="width: 40px; height: 40px; font-size: 1rem;">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+                        <span class="fw-600">14 viloyat</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="feature-icon" style="width: 40px; height: 40px; font-size: 1rem;">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+                        <span class="fw-600">Real-time tahlil</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="feature-icon" style="width: 40px; height: 40px; font-size: 1rem;">
+                            <i class="bi bi-check-lg"></i>
+                        </div>
+                        <span class="fw-600">Bepul</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 slide-up delay-2">
+                <div class="card glassmorphism p-4">
+                    <div class="text-center mb-3">
+                        <i class="bi bi-graph-up-arrow" style="font-size: 5rem; color: var(--primary); opacity: 0.3;"></i>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h5>2024 — G'oya</h5>
+                            <p>Ko'chmas mulk bozorining shaffofligini oshirish g'oyasi tug'ildi.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5>2025 — Ishlab chiqish</h5>
+                            <p>Matematik modellar yaratildi, platforma kodlandi va sinovdan o'tkazildi.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5>2025 — Ishga tushirish</h5>
+                            <p>MVP versiya ishga tushirildi va foydalanuvchilar fikrlari yig'ildi.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h5>2026 — Kengaytirish</h5>
+                            <p>API integratsiyalar, real-time ma'lumotlar va mobil ilova rejasi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mathematical Model Section -->
+<section class="about-section" style="background: #ffffff;">
+    <div class="container">
+        <h2 class="section-title text-center">
+            <i class="bi bi-calculator me-2 text-primary-custom"></i>Matematik asos
+        </h2>
+        <p class="text-center text-muted mb-5 mx-auto" style="max-width: 600px;">
+            Platformamiz narx prognozini talab-taklif differensial tenglamasi va inflyatsiya modeliga asoslangan holda hisoblaydi.
+        </p>
+
+        <div class="row g-4">
+            <div class="col-lg-6 slide-up">
+                <div class="card h-100">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-1-circle me-2 text-primary-custom"></i>Asosiy narx tenglamasi
+                        </h5>
+                        <div class="formula-display">
+                            dP/dt = k(D − S)
+                            <div class="formula-vars">
+                                <strong>P</strong> — narx (so'm/m²)<br>
+                                <strong>t</strong> — vaqt (oy)<br>
+                                <strong>k</strong> — narx sezgirligi koeffitsienti<br>
+                                <strong>D</strong> — talab indeksi (0–100)<br>
+                                <strong>S</strong> — taklif indeksi (0–100)
+                            </div>
+                        </div>
+                        <p class="text-muted mt-3 mb-0">
+                            Agar talab taklifdan yuqori bo'lsa (D > S), narx oshadi. Aks holda pasayadi. 
+                            Koeffitsient k hudud turi va mulk turiga qarab o'zgaradi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 slide-up delay-2">
+                <div class="card h-100">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-2-circle me-2 text-primary-custom"></i>Inflyatsiya va valyuta
+                        </h5>
+                        <div class="formula-display">
+                            P(t) = P₀ × (1 + r)ᵗ × (1 + c × δ)
+                            <div class="formula-vars">
+                                <strong>P₀</strong> — boshlang'ich narx<br>
+                                <strong>r</strong> — yillik o'sish tezligi<br>
+                                <strong>t</strong> — vaqt (yil)<br>
+                                <strong>c</strong> — valyuta ta'sir koeffitsienti<br>
+                                <strong>δ</strong> — valyuta o'zgarishi (-10…+10)
+                            </div>
+                        </div>
+                        <p class="text-muted mt-3 mb-0">
+                            Bu formula inflyatsiya va valyuta kursidagi o'zgarishlarni hisobga oladi. 
+                            So'm kuchsizlansa, ko'chmas mulk narxi oshadi va aksincha.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Grid -->
+<section class="about-section">
+    <div class="container">
+        <h2 class="section-title text-center">
+            <i class="bi bi-stars me-2 text-primary-custom"></i>Platforma imkoniyatlari
+        </h2>
+        <p class="text-center text-muted mb-5">Foydalanuvchilar uchun asosiy funksiyalar</p>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4 slide-up delay-1">
+                <div class="card h-100 feature-card">
+                    <div class="feature-icon lg mx-auto">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h5>Narx prognozi</h5>
+                    <p>3, 6 va 12 oylik narx prognozini matematik model asosida olish.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 slide-up delay-2">
+                <div class="card h-100 feature-card">
+                    <div class="feature-icon lg mx-auto">
+                        <i class="bi bi-bar-chart"></i>
+                    </div>
+                    <h5>Taqqoslash</h5>
+                    <p>14 viloyatni bir-biri bilan taqqoslab, eng foydali hududni aniqlash.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 slide-up delay-3">
+                <div class="card h-100 feature-card">
+                    <div class="feature-icon lg mx-auto">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+                    <h5>Tavsiyalar</h5>
+                    <p>Sotuvchi va xaridor uchun shaxsiy tavsiyalar va maslahatlar.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 slide-up delay-1">
+                <div class="card h-100 feature-card">
+                    <div class="feature-icon lg mx-auto">
+                        <i class="bi bi-speedometer2"></i>
+                    </div>
+                    <h5>Analitika</h5>
+                    <p>Bozor holati, o'sish tezligi va talab-taklif ko'rsatkichlari.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 slide-up delay-2">
+                <div class="card h-100 feature-card">
+                    <div class="feature-icon lg mx-auto">
+                        <i class="bi bi-geo-alt"></i>
+                    </div>
+                    <h5>14 viloyat</h5>
+                    <p>O'zbekistonning barcha viloyatlari va Toshkent shahri bo'yicha ma'lumotlar.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 slide-up delay-3">
+                <div class="card h-100 feature-card">
+                    <div class="feature-icon lg mx-auto">
+                        <i class="bi bi-cpu"></i>
+                    </div>
+                    <h5>Matematik model</h5>
+                    <p>Differensial tenglamalar va iqtisodiy nazariyaga asoslangan hisob-kitoblar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Startup Model Section -->
+<section class="about-section" style="background: #ffffff;">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-6 slide-up">
+                <h2 class="section-title">
+                    <i class="bi bi-rocket-takeoff me-2 text-primary-custom"></i>Startup modeli
+                </h2>
+                <p class="text-muted mb-4">
+                    RealEstate UZ universitet startup loyihasi sifatida ishlab chiqilgan bo'lib, 
+                    kelajakda to'liq tijorat platformasiga aylantirilishi rejalashtirilgan.
+                </p>
+
+                <h6 class="fw-bold mb-3">🎯 Maqsadli mijozlar</h6>
+                <ul class="list-unstyled mb-4">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i>Ko'chmas mulk xaridorlari</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i>Sotuvchilar va rieltor agentliklari</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i>Investorlar va fond menejerlari</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i>Banklar (ipoteka baholash)</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary-custom me-2"></i>Davlat tashkilotlari</li>
+                </ul>
+
+                <h6 class="fw-bold mb-3">💰 Daromad modeli</h6>
+                <ul class="list-unstyled mb-4">
+                    <li class="mb-2"><i class="bi bi-diamond-fill text-warning me-2" style="font-size: 0.7rem;"></i>Freemium — asosiy funksiyalar bepul</li>
+                    <li class="mb-2"><i class="bi bi-diamond-fill text-warning me-2" style="font-size: 0.7rem;"></i>Premium API — rieltorlar va banklar uchun</li>
+                    <li class="mb-2"><i class="bi bi-diamond-fill text-warning me-2" style="font-size: 0.7rem;"></i>Batafsil hisobotlar — PDF eksport</li>
+                    <li class="mb-2"><i class="bi bi-diamond-fill text-warning me-2" style="font-size: 0.7rem;"></i>Reklama — ko'chmas mulk e'lonlari</li>
+                </ul>
+            </div>
+
+            <div class="col-lg-6 slide-up delay-2">
+                <h6 class="fw-bold mb-3">🔗 Kelajakdagi integratsiyalar</h6>
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="card p-3 text-center">
+                            <i class="bi bi-database text-primary-custom mb-2" style="font-size: 1.5rem;"></i>
+                            <small class="fw-bold">Kadastr ma'lumotlari</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card p-3 text-center">
+                            <i class="bi bi-bank text-primary-custom mb-2" style="font-size: 1.5rem;"></i>
+                            <small class="fw-bold">Bank API</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card p-3 text-center">
+                            <i class="bi bi-map text-primary-custom mb-2" style="font-size: 1.5rem;"></i>
+                            <small class="fw-bold">GIS xaritalar</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card p-3 text-center">
+                            <i class="bi bi-phone text-primary-custom mb-2" style="font-size: 1.5rem;"></i>
+                            <small class="fw-bold">Mobil ilova</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card p-3 text-center">
+                            <i class="bi bi-robot text-primary-custom mb-2" style="font-size: 1.5rem;"></i>
+                            <small class="fw-bold">AI chatbot</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="card p-3 text-center">
+                            <i class="bi bi-translate text-primary-custom mb-2" style="font-size: 1.5rem;"></i>
+                            <small class="fw-bold">Ko'p tilli</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tech Stack Section -->
+<section class="about-section">
+    <div class="container">
+        <h2 class="section-title text-center">
+            <i class="bi bi-code-slash me-2 text-primary-custom"></i>Texnologiyalar
+        </h2>
+        <p class="text-center text-muted mb-5">Platformada foydalanilgan texnologiya stack</p>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-6 col-md-4 col-lg-2 slide-up delay-1">
+                <div class="tech-card">
+                    <div class="tech-icon">🐍</div>
+                    <h6>Python</h6>
+                    <p>Backend</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 slide-up delay-2">
+                <div class="tech-card">
+                    <div class="tech-icon">🌐</div>
+                    <h6>Django</h6>
+                    <p>Web Framework</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 slide-up delay-3">
+                <div class="tech-card">
+                    <div class="tech-icon">📊</div>
+                    <h6>Chart.js</h6>
+                    <p>Grafiklar</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 slide-up delay-4">
+                <div class="tech-card">
+                    <div class="tech-icon">🎨</div>
+                    <h6>Bootstrap 5</h6>
+                    <p>UI Framework</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 slide-up delay-5">
+                <div class="tech-card">
+                    <div class="tech-icon">🗄️</div>
+                    <h6>SQLite</h6>
+                    <p>Database</p>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2 slide-up delay-5">
+                <div class="tech-card">
+                    <div class="tech-icon">📐</div>
+                    <h6>NumPy</h6>
+                    <p>Matematik</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section style="background: var(--gradient-primary); padding: 4rem 0; color: #ffffff;">
+    <div class="container text-center">
+        <h2 class="fw-800 mb-3">Hoziroq sinab ko'ring!</h2>
+        <p class="mb-4" style="opacity: 0.9; font-size: 1.1rem;">
+            Ko'chmas mulk narxini prognozlash faqat bir necha soniya vaqtingizni oladi.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'core:predict' %}" class="btn btn-hero-white">
+                <i class="bi bi-graph-up-arrow me-2"></i>Prognoz qilish
+            </a>
+            <a href="{% url 'core:compare' %}" class="btn btn-hero-outline">
+                <i class="bi bi-bar-chart me-2"></i>Taqqoslash
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
